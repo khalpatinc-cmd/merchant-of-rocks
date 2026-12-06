@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer, PerformanceMonitor } from "@react-three/drei";
@@ -40,6 +40,28 @@ function ThemeDriver() {
   );
 }
 
+/**
+ * Pulls the camera back on tall, narrow screens until CONFIG.camera.minHalfWidth
+ * fits across, so a phone shows the whole bird. Wide screens keep the
+ * configured distance.
+ */
+function CameraFit() {
+  const size = useThree((s) => s.size);
+  const targetZ = useMemo(() => {
+    if (size.height === 0) return CONFIG.camera.position[2];
+    const aspect = size.width / size.height;
+    const halfTan = Math.tan(THREE.MathUtils.degToRad(CONFIG.camera.fov / 2));
+    const needed = CONFIG.camera.minHalfWidth / (halfTan * aspect);
+    return Math.max(CONFIG.camera.position[2], needed);
+  }, [size.width, size.height]);
+  // Set every frame (one comparison) so nothing that re-applies the Canvas
+  // camera props can undo the fit.
+  useFrame(({ camera }) => {
+    if (camera.position.z !== targetZ) camera.position.z = targetZ;
+  });
+  return null;
+}
+
 function DevStatsProbe() {
   const { gl } = useThree();
   const set = useDevStats((s) => s.set);
@@ -66,6 +88,7 @@ export function Experience() {
   const [dpr, setDpr] = useState(1.5);
   const [quality, setQuality] = useState(1);
   const setStats = useDevStats((s) => s.set);
+  const setGl = useToyStore((s) => s.setGl);
 
   useEffect(() => {
     setThemeTarget(theme);
@@ -90,6 +113,10 @@ export function Experience() {
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.AgXToneMapping;
         gl.toneMappingExposure = 1.15;
+        // A lost context (GPU reset, driver crash, too many tabs) swaps the toy
+        // for the still render and a reload button.
+        gl.domElement.addEventListener("webglcontextlost", () => setGl("lost"), { once: true });
+        setGl("ok");
       }}
       style={{ touchAction: "none" }}
     >
@@ -105,6 +132,7 @@ export function Experience() {
       />
 
       <ThemeDriver />
+      <CameraFit />
       <DevStatsProbe />
 
       {/* Local procedural studio — no remote HDRIs. */}

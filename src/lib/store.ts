@@ -10,6 +10,15 @@ interface ToyState {
   regionDebug: boolean;
   /** Increments on every RESET press; the scene springs home when it changes. */
   resetToken: number;
+  /** The visitor's `prefers-reduced-motion` setting: no idle sway, no spin. */
+  reducedMotion: boolean;
+  /** D and R only work when the page was opened with `?debug`. */
+  debugAllowed: boolean;
+  /** WebGL: pending until the canvas starts, then ok, unavailable or lost. */
+  gl: GlState;
+  setGl: (v: GlState) => void;
+  setReducedMotion: (v: boolean) => void;
+  setDebugAllowed: (v: boolean) => void;
   setTheme: (t: ThemeId) => void;
   toggleMuted: () => void;
   markInteracted: () => void;
@@ -18,6 +27,8 @@ interface ToyState {
   toggleRegionDebug: () => void;
   requestReset: () => void;
 }
+
+export type GlState = "pending" | "ok" | "unavailable" | "lost";
 
 const STORAGE_KEY = "mor:muted";
 
@@ -29,6 +40,12 @@ export const useToyStore = create<ToyState>((set) => ({
   debugMode: false,
   regionDebug: false,
   resetToken: 0,
+  reducedMotion: false,
+  debugAllowed: false,
+  gl: "pending",
+  setGl: (gl) => set({ gl }),
+  setReducedMotion: (reducedMotion) => set({ reducedMotion }),
+  setDebugAllowed: (debugAllowed) => set({ debugAllowed }),
   setTheme: (theme) => set({ theme }),
   toggleMuted: () =>
     set((s) => {
