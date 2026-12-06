@@ -15,8 +15,12 @@ bun install      # or: npm install
 bun run dev      # http://localhost:8080
 ```
 
-Build: `bun run build`. The app is a TanStack Start route rendered client-only
-(`ssr: false`) because it owns a WebGL canvas and pointer input.
+Build: `bun run build` (or `npm run build`). The page's chrome renders on the
+server; the WebGL scene is its own chunk, mounted on the client after first
+paint. The build targets Cloudflare Workers. To serve the production build
+locally: `npx wrangler dev --config .output/server/wrangler.json`.
+
+Live: https://merchant-of-rocks.khalpatinc.workers.dev
 
 ## Controls
 
@@ -27,8 +31,8 @@ Build: `bun run build`. The app is a TanStack Start route rendered client-only
 | `1` – `4` | Switch collection (Pulses, Terminal, Bumblebee, Bubblegum) |
 | `←` / `→` on the switcher | Move through collections with the keyboard |
 | `M` | Mute / unmute the stone clinks |
-| `D` | Dev overlay — FPS, draw calls, triangles, DPR, quality scale |
-| `R` | Region debug — flat colours for the classified pavé / accent / eye areas |
+| `D` | Dev overlay — FPS, draw calls, triangles, DPR, quality scale. Only with `?debug` in the URL |
+| `R` | Region debug — flat colours for the classified pavé / accent / eye areas. Only with `?debug` in the URL |
 
 Touch works the same way; the canvas sets `touch-action: none` so a drag never
 scrolls the page.

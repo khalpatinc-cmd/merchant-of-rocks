@@ -1,0 +1,228 @@
+[
+ {
+  "id": "T1",
+  "name": "First paint under 2.5 s on the throttled phone, and never white",
+  "pass": true,
+  "detail": "FCP 652 ms; hint on screen at 203 ms; canvas mounted at 5789 ms; GLB done at 5709 ms; pixel at 1 s rgb(19,21,18)"
+ },
+ {
+  "id": "T2",
+  "name": "At 390x844: hint before the first drag, gone after; drag swings the bird; no sideways scroll",
+  "pass": true,
+  "detail": "hint before true, after false; scrollWidth 390; shots T2a/T2b/T2c"
+ },
+ {
+  "id": "T3a",
+  "name": "Take-home line visible at 390",
+  "pass": true,
+  "detail": "A design-engineer take-home for Dodo Payments, 2026. Not an official Dodo product."
+ },
+ {
+  "id": "T11",
+  "name": "Fonts self-hosted: no Google Fonts request",
+  "pass": true,
+  "detail": "google requests 0; local fonts khalpat-dotmatrix.woff2, hanken-grotesk-latin-var.woff2"
+ },
+ {
+  "id": "T13",
+  "name": "Tap answers (input delay) and longest task, throttled phone",
+  "pass": null,
+  "detail": "event timing [name, duration, input delay]: [[\"pointerover\",464,435],[\"pointerenter\",464,435],[\"pointerenter\",464,435],[\"pointerenter\",464,435],[\"pointerenter\",464,435],[\"pointerdown\",240,89],[\"pointerup\",112,51],[\"click\",112,56]]; longest task 1237 ms over 165 long tasks (software WebGL)"
+ },
+ {
+  "id": "T14",
+  "name": "Bytes on first load",
+  "pass": null,
+  "detail": "1086 kB in 10 requests; audio-XbLxVeXe.js 2kB@470ms, routes-LCWN2emh.js 43kB@1275ms, index-Ba3FmT8p.js 109kB@1919ms, Experience-BJEgMVJu.js 322kB@5599ms"
+ },
+ {
+  "id": "T0",
+  "name": "No console errors on first visit",
+  "pass": true,
+  "detail": []
+ },
+ {
+  "id": "T4",
+  "name": "At 390x844 the whole bird is on screen at rest",
+  "pass": true,
+  "detail": "bright pixels at the side edges 0, inside 32175"
+ },
+ {
+  "id": "T10",
+  "name": "Reduced motion: no idle sway, drag still moves the bird",
+  "pass": true,
+  "detail": "pixels changed over 2 s idle 0.33% (sparkle only); pixels changed by a drag 8.9%"
+ },
+ {
+  "id": "T10x",
+  "name": "Comparison: idle change over 2 s with motion allowed",
+  "pass": null,
+  "detail": "4.86% of pixels"
+ },
+ {
+  "id": "T3b",
+  "name": "Take-home line visible at 1440",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "T6",
+  "name": "Credit visible at 1440 and 390, links to khalpatinc.com",
+  "pass": true,
+  "detail": "font Khalpat DotMatrix 13.64 px"
+ },
+ {
+  "id": "T8",
+  "name": "Keyboard: focus visible on every control (2 px, accent)",
+  "pass": true,
+  "detail": [
+   {
+    "el": "Reset the pendant to the centre",
+    "outline": "solid 2px rgb(198, 254, 30) +3px"
+   },
+   {
+    "el": "Mute sound",
+    "outline": "solid 2px rgb(198, 254, 30) +3px"
+   },
+   {
+    "el": "Pulses",
+    "outline": "solid 2px rgb(198, 254, 30) +3px"
+   },
+   {
+    "el": "Khalpat Inc.",
+    "outline": "solid 2px rgb(198, 254, 30) +3px"
+   }
+  ]
+ },
+ {
+  "id": "T9",
+  "name": "D and R only with ?debug",
+  "pass": true,
+  "detail": "D without ?debug shows overlay: false; with ?debug: true"
+ },
+ {
+  "id": "T7",
+  "name": "Contrast 4.5:1 or more in all four collections (status, subtitle, hint before/after, count, credit)",
+  "pass": true,
+  "detail": [
+   {
+    "id": "pulses",
+    "status": 9.11,
+    "subtitle": 5.75,
+    "hint": 8.97,
+    "count": 5.82,
+    "credit": 10.23,
+    "hintAfter": 5.82
+   },
+   {
+    "id": "terminal",
+    "status": 8.12,
+    "subtitle": 5.13,
+    "hint": 7.86,
+    "count": 5.13,
+    "credit": 8.95,
+    "hintAfter": 5.13
+   },
+   {
+    "id": "bumblebee",
+    "status": 8.97,
+    "subtitle": 5.69,
+    "hint": 8.92,
+    "count": 5.78,
+    "credit": 10.18,
+    "hintAfter": 5.78
+   },
+   {
+    "id": "bubblegum",
+    "status": 8.59,
+    "subtitle": 5.44,
+    "hint": 8.5,
+    "count": 5.52,
+    "credit": 9.7,
+    "hintAfter": 5.52
+   }
+  ]
+ },
+ {
+  "id": "T7b",
+  "name": "Phone: hint, credit and status line at 4.5:1 or more in all four collections",
+  "pass": true,
+  "detail": [
+   {
+    "id": "pulses",
+    "hint": 8.96,
+    "credit": 10.22,
+    "status": 8.78
+   },
+   {
+    "id": "terminal",
+    "hint": 7.84,
+    "credit": 8.93,
+    "status": 7.91
+   },
+   {
+    "id": "bumblebee",
+    "hint": 8.91,
+    "credit": 10.17,
+    "status": 8.55
+   },
+   {
+    "id": "bubblegum",
+    "hint": 8.5,
+    "credit": 9.69,
+    "status": 8.29
+   }
+  ]
+ },
+ {
+  "id": "T12",
+  "name": "Touch targets 44 px or more at 390",
+  "pass": true,
+  "detail": [
+   "Reset the pendant to the centre: drawn 40x40, 44 px hit yes",
+   "Mute sound: drawn 40x40, 44 px hit yes",
+   "Pulses: drawn 44x33, 44 px hit yes",
+   "Terminal: drawn 44x33, 44 px hit yes",
+   "Bumblebee: drawn 44x33, 44 px hit yes",
+   "Bubblegum: drawn 44x33, 44 px hit yes",
+   "Khalpat Inc.: drawn 119x44, 44 px hit yes"
+  ]
+ },
+ {
+  "id": "T5a",
+  "name": "/nope returns 404 with the toy look and the credit",
+  "pass": true,
+  "detail": "status 404"
+ },
+ {
+  "id": "T5b",
+  "name": "A forced error (3D chunk blocked) shows the error state in the collection look, with the credit",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "T5c",
+  "name": "Reload recovers once the network does",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "T6b",
+  "name": "og:image absolute, served as an image, under 300 KB; canonical and theme-color set",
+  "pass": true,
+  "detail": {
+   "title": "Merchant of Rocks · a Dodo Payments take-home by Khalpat Inc.",
+   "ogImage": "https://merchant-of-rocks.khalpatinc.workers.dev/og.jpg",
+   "canonical": "https://merchant-of-rocks.khalpatinc.workers.dev/",
+   "themeColor": "#08090a",
+   "description": "Drag, fling and re-theme a pavé-set dodo pendant on a Cuban chain. A design-engineer take-home for Dodo Payments by Khalpat Inc.",
+   "servedHere": "200 image/jpeg 96287 B"
+  }
+ },
+ {
+  "id": "T4b",
+  "name": "WebGL disabled: the still and its line show, nothing throws",
+  "pass": true,
+  "detail": "still true, line true, page errors []"
+ }
+]

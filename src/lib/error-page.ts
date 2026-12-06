@@ -38,7 +38,6 @@ export function renderErrorPage(): string {
       .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
       .btn:active { transform: scale(.97); }
       .primary { background: #c6fe1e; color: #0b0b0d; }
-      .secondary { background: rgba(255,255,255,.06); border-color: rgba(243,246,238,.12); }
       footer { display: flex; justify-content: flex-end; }
       .credit { font-family: "Khalpat DotMatrix", ui-monospace, monospace; font-synthesis: none; letter-spacing: 0; font-size: 13.64px; line-height: 1; display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; margin-right: -8px; text-decoration: none; opacity: .75; }
       @media (min-width: 640px) { body { padding: 28px 32px; } .name { font-size: 17px; } h1 { font-size: 36px; } }
@@ -49,10 +48,9 @@ export function renderErrorPage(): string {
     <main>
       <p class="label">Error</p>
       <h1>The page didn't finish loading.</h1>
-      <p class="body">Part of it failed to load. Try again, or reload from the start.</p>
+      <p class="body">Part of it failed to load. Reload to try again.</p>
       <div class="actions">
-        <button class="btn primary" type="button" onclick="location.reload()">Try again</button>
-        <a class="btn secondary" href="/">Reload from the start</a>
+        <button class="btn primary" type="button" onclick="location.reload()">Reload</button>
       </div>
     </main>
     <footer><a class="credit" href="${SITE.credit.href}">${SITE.credit.label}</a></footer>

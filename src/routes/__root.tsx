@@ -1,15 +1,9 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  Outlet,
-  createRootRouteWithContext,
-  useRouter,
-  HeadContent,
-  Scripts,
-} from "@tanstack/react-router";
+import { Outlet, createRootRouteWithContext, HeadContent, Scripts } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { StateButton, StateLink, StateScreen } from "@/components/StateScreen";
+import { StateButton, StateScreen } from "@/components/StateScreen";
 import { SITE } from "@/lib/site";
 
 function NotFoundComponent() {
@@ -24,8 +18,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
-  const router = useRouter();
+function ErrorComponent({ error }: { error: Error; reset: () => void }) {
   useEffect(() => {
     // Logged for whoever opens the console; never shown on screen.
     console.error(error);
@@ -35,17 +28,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
     <StateScreen
       label="Error"
       title="The page didn't finish loading."
-      body="Part of it failed to load. Try again, or reload from the start."
+      body="Part of it failed to load. Reload to try again."
     >
-      <StateButton
-        onClick={() => {
-          router.invalidate();
-          reset();
-        }}
-      >
-        Try again
-      </StateButton>
-      <StateLink href="/">Reload from the start</StateLink>
+      {/* A full reload, because a failed download stays failed until the page reloads. */}
+      <StateButton onClick={() => window.location.reload()}>Reload</StateButton>
     </StateScreen>
   );
 }

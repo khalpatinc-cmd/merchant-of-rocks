@@ -1,5 +1,5 @@
 // Phone-profile walk of Merchant of Rocks.
-// usage: node walk.js <baseUrl> <outDir> [label]
+// usage: node walk.cjs <baseUrl> <outDir> [label]
 // Profile: Playwright Chromium, iPhone 15 descriptor at 390x844, DPR 2, CPU 4x slower,
 // Lighthouse slow 4G (150 ms RTT, 1.6 Mbps down, 750 kbps up).
 const { chromium, devices } = require('playwright');

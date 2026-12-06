@@ -201,6 +201,7 @@ const markByText = (txt) => `(() => { const el = [...document.querySelectorAll('
     const stops = [];
     for (let i = 0; i < 5; i++) {
       await page.keyboard.press('Tab');
+      if (await page.evaluate(() => document.activeElement === document.body)) break;
       stops.push(await page.evaluate(() => { const a = document.activeElement; const cs = getComputedStyle(a); return { el: a.getAttribute('aria-label') || a.textContent.trim(), outline: `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor} +${cs.outlineOffset}` }; }));
       if (i === 2) await shot(page, 'T8-desktop-focus-switcher');
     }
@@ -224,7 +225,7 @@ const markByText = (txt) => `(() => { const el = [...document.querySelectorAll('
       await shot(page, `T7-desktop-${id}`);
       const fg = hex(FG[id]);
       const row = { id };
-      for (const [k, txt] of [['status', 'A design-engineer'], ['subtitle', 'Dodo Payments ·'], ['hint', 'Drag & fling'], ['count', null], ['credit', 'Khalpat Inc.']]) {
+      for (const [k, txt] of [['status', 'A design-engineer'], ['subtitle', 'Dodo Payments'], ['hint', 'Drag & fling'], ['count', null], ['credit', 'Khalpat Inc.']]) {
         const sel = txt ? markByText(txt) : `(() => { const el = [...document.querySelectorAll('div')].find((e) => /stones set$/.test(e.textContent.trim()) && e.children.length === 0); if (!el) return null; el.setAttribute('data-probe','1'); let op=1,e=el; while(e){op*=+getComputedStyle(e).opacity;e=e.parentElement;} window.__op=op; const r=el.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; })()`;
         const bg = await bgBehind(page, sel);
         const op = await page.evaluate(() => window.__op);
@@ -298,9 +299,9 @@ const markByText = (txt) => `(() => { const el = [...document.querySelectorAll('
     rec('T5b', 'A forced error (3D chunk blocked) shows the error state in the collection look, with the credit', okErr, '');
     // Try again recovers once the chunk is allowed.
     await page.unroute(/Experience-.*\.js/);
-    await page.getByText('Try again').click();
+    await page.getByRole('button', { name: 'Reload' }).click();
     await page.waitForTimeout(6000);
-    rec('T5c', 'Try again recovers once the network does', await page.evaluate(() => !!document.querySelector('canvas')), '');
+    rec('T5c', 'Reload recovers once the network does', await page.evaluate(() => !!document.querySelector('canvas')), '');
     await ctx.close();
   }
   await browser.close();

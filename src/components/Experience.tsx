@@ -42,22 +42,26 @@ function ThemeDriver() {
 
 /**
  * Pulls the camera back on tall, narrow screens until CONFIG.camera.minHalfWidth
- * fits across, so a phone shows the whole bird. Wide screens keep the
- * configured distance.
+ * fits across, so a phone shows the whole bird, and shifts it so the chain
+ * clears the title. Wide screens keep the configured camera.
  */
 function CameraFit() {
   const size = useThree((s) => s.size);
-  const targetZ = useMemo(() => {
-    if (size.height === 0) return CONFIG.camera.position[2];
+  const target = useMemo(() => {
+    const baseZ = CONFIG.camera.position[2];
+    const baseX = CONFIG.camera.position[0];
+    if (size.height === 0) return { x: baseX, z: baseZ };
     const aspect = size.width / size.height;
     const halfTan = Math.tan(THREE.MathUtils.degToRad(CONFIG.camera.fov / 2));
     const needed = CONFIG.camera.minHalfWidth / (halfTan * aspect);
-    return Math.max(CONFIG.camera.position[2], needed);
+    if (needed <= baseZ) return { x: baseX, z: baseZ };
+    return { x: baseX - CONFIG.camera.narrowShiftX, z: needed };
   }, [size.width, size.height]);
-  // Set every frame (one comparison) so nothing that re-applies the Canvas
+  // Set every frame (two comparisons) so nothing that re-applies the Canvas
   // camera props can undo the fit.
   useFrame(({ camera }) => {
-    if (camera.position.z !== targetZ) camera.position.z = targetZ;
+    if (camera.position.z !== target.z) camera.position.z = target.z;
+    if (camera.position.x !== target.x) camera.position.x = target.x;
   });
   return null;
 }

@@ -111,11 +111,12 @@ export function UI() {
         >
           Merchant of Rocks
         </h1>
-        <p className="mt-1 text-[11px] tracking-[0.22em] uppercase opacity-55">
-          Dodo Payments · {t.label}
+        {/* On phones this wraps before the collection name, clear of the chain. */}
+        <p className="mt-1 max-w-[190px] text-[11px] tracking-[0.22em] uppercase opacity-55 sm:max-w-none">
+          Dodo Payments{"\u00a0"}· {t.label}
         </p>
         <p
-          className="mt-2 max-w-[34ch] text-[12px] leading-[1.45] text-pretty"
+          className="mt-2 max-w-[178px] text-[12px] leading-[1.45] text-pretty sm:max-w-[34ch]"
           style={{ opacity: 0.72 }}
         >
           {SITE.status}
@@ -200,21 +201,26 @@ export function UI() {
             })}
           </div>
 
-          {/* Phone hint: no keys to mention, gone after the first drag */}
+          {/*
+            Centred hint, up to 1280 px: gone after the first drag. Keys are
+            only mentioned to a mouse user. Below 1280 px the bottom-left hint
+            would run under the switcher.
+          */}
           <div
             aria-hidden={hasInteracted}
-            className="absolute bottom-[8.25rem] left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] tracking-[0.14em] uppercase md:hidden"
+            className="absolute bottom-[8.25rem] left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] tracking-[0.14em] uppercase xl:hidden"
             style={{
               opacity: hasInteracted ? 0 : 0.7,
               transition: "opacity 160ms cubic-bezier(.4, 0, 1, 1)",
             }}
           >
-            Drag and fling the bird
+            <span>Drag and fling the bird</span>
+            <span className="hidden pointer-fine:inline"> · Space to toss · 1–4 themes</span>
           </div>
 
-          {/* Desktop hint */}
+          {/* Desktop hint, from 1280 px */}
           <div
-            className="absolute bottom-6 left-5 hidden text-[11px] tracking-[0.14em] uppercase md:block"
+            className="absolute bottom-6 left-5 hidden text-[11px] tracking-[0.14em] uppercase xl:block"
             style={{ transition: "opacity 500ms ease", opacity: hasInteracted ? 0.55 : 0.7 }}
           >
             Drag & fling the bird · Space to toss · 1–4 themes

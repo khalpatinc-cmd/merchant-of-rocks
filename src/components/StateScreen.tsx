@@ -92,23 +92,3 @@ export function StateButton({
     </button>
   );
 }
-
-/** The quiet second action, drawn like the toy's glass chrome. */
-export function StateLink({ children, href }: { children: ReactNode; href: string }) {
-  const theme = useToyStore((s) => s.theme);
-  const t = THEMES[theme];
-  return (
-    <a
-      href={href}
-      className="focus-ring inline-flex min-h-11 items-center px-5 text-[12px] font-medium tracking-[0.12em] uppercase transition-transform duration-100 active:scale-[0.97]"
-      style={{
-        color: t.fg,
-        background: t.surface,
-        border: `1px solid ${t.fg}1f`,
-        borderRadius: `${Math.min(t.radius, 24)}px`,
-      }}
-    >
-      {children}
-    </a>
-  );
-}
