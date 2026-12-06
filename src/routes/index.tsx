@@ -93,13 +93,13 @@ function StillFallback({ kind }: { kind: "unavailable" | "lost" }) {
   const theme = useToyStore((s) => s.theme);
   const t = THEMES[theme];
   return (
-    <div className="absolute inset-0 flex flex-col items-center justify-center px-6 pt-36 pb-20 text-center">
+    <div className="absolute inset-0 flex flex-col items-center justify-center px-6 pt-10 pb-56 text-center md:pt-36 md:pb-20">
       <img
         src="/still-pendant.webp"
         width={471}
         height={575}
         alt="A still render of the pavé-set dodo pendant."
-        className="h-auto max-h-[48dvh] w-auto max-w-full object-contain"
+        className="h-auto max-h-[42dvh] w-auto max-w-full object-contain md:max-h-[48dvh]"
       />
       <p
         className="mt-6 max-w-[36ch] text-[13px] leading-[1.5] text-pretty"

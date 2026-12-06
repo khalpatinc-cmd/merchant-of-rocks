@@ -23,12 +23,6 @@ export const CONFIG = {
      * their framing is unchanged.
      */
     minHalfWidth: 0.62,
-    /**
-     * When the camera has pulled back, it also moves this far left (world
-     * units), so the chain hangs to the right of the title block instead of
-     * through it. The bird's body sits right of its chain, so it still fits.
-     */
-    narrowShiftX: 0.12,
     near: 0.1,
     far: 60,
   },

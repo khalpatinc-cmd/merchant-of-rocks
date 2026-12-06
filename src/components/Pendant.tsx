@@ -111,9 +111,16 @@ export function Pendant({ quality }: { quality: number }) {
     return picker.hit;
   };
 
+  // Cursor over the bird, for a mouse: grab on hover, grabbing while held.
+  const hovering = useRef(false);
+  const setCursor = (c: "" | "grab" | "grabbing") => {
+    gl.domElement.style.cursor = c;
+  };
+
   const beginDrag = (clientX: number, clientY: number, pointerId: number) => {
     const d = drag.current;
     d.active = true;
+    setCursor("grabbing");
     d.pointerId = pointerId;
     const tail = rope.tail;
     d.follow.set(tail[0], tail[1], tail[2]);
@@ -129,6 +136,7 @@ export function Pendant({ quality }: { quality: number }) {
     const d = drag.current;
     if (!d.active) return;
     d.active = false;
+    setCursor(hovering.current ? "grab" : "");
     const now = performance.now();
     const window = CONFIG.interaction.velocityWindow * 1000;
     const recent = d.history.filter((h) => now - h.t <= window);
@@ -314,6 +322,14 @@ export function Pendant({ quality }: { quality: number }) {
             {/* Invisible grab volume — generous, so flings are easy to start. */}
             <mesh
               position={[0, -0.5, 0]}
+              onPointerOver={() => {
+                hovering.current = true;
+                if (!drag.current.active) setCursor("grab");
+              }}
+              onPointerOut={() => {
+                hovering.current = false;
+                if (!drag.current.active) setCursor("");
+              }}
               onPointerDown={(e) => {
                 e.stopPropagation();
                 (e.target as Element | null)?.releasePointerCapture?.(e.pointerId);

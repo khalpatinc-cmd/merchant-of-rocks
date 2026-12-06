@@ -29,13 +29,19 @@ Live: https://merchant-of-rocks.khalpatinc.workers.dev
 | Drag the bird | Grab and swing the pendant; releasing flings it with your pointer's velocity and spins it |
 | `Space` | Toss the pendant with a random sideways impulse |
 | `1` – `4` | Switch collection (Pulses, Terminal, Bumblebee, Bubblegum) |
-| `←` / `→` on the switcher | Move through collections with the keyboard |
+| `↑` / `↓` (or `←` / `→`) in the collections rail | Move through collections with the keyboard |
 | `M` | Mute / unmute the stone clinks |
 | `D` | Dev overlay — FPS, draw calls, triangles, DPR, quality scale. Only with `?debug` in the URL |
 | `R` | Region debug — flat colours for the classified pavé / accent / eye areas. Only with `?debug` in the URL |
 
 Touch works the same way; the canvas sets `touch-action: none` so a drag never
 scrolls the page.
+
+The controls sit in one rail on the left edge: the four collections, then Reset
+(brings the bird back to the centre) and Mute. On a phone the rail shows each
+collection as a chip in its own accent and corner shape, and the collection's
+name sits above the title at the bottom of the screen. From 768 px the rail
+spells out every name, and the title moves to the top left.
 
 ## The four collections
 

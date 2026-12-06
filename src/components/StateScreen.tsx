@@ -54,8 +54,8 @@ export function StateScreen({
         </p>
         <div className="mt-7 flex flex-wrap gap-3">{children}</div>
       </div>
-      <div className="flex justify-end">
-        <Credit color={t.fg} className="-mr-2 opacity-75" />
+      <div className="flex">
+        <Credit color={t.fg} className="-ml-2" />
       </div>
     </main>
   );

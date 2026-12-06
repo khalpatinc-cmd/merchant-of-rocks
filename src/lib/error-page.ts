@@ -38,8 +38,11 @@ export function renderErrorPage(): string {
       .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
       .btn:active { transform: scale(.97); }
       .primary { background: #c6fe1e; color: #0b0b0d; }
-      footer { display: flex; justify-content: flex-end; }
-      .credit { font-family: "Khalpat DotMatrix", ui-monospace, monospace; font-synthesis: none; letter-spacing: 0; font-size: 13.64px; line-height: 1; display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; margin-right: -8px; text-decoration: none; opacity: .75; }
+      footer { display: flex; justify-content: flex-start; }
+      .credit { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; margin-left: -8px; text-decoration: none; white-space: nowrap; }
+      .credit .by { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .72; }
+      .credit .mark { font-family: "Khalpat DotMatrix", ui-monospace, monospace; font-synthesis: none; letter-spacing: 0; font-size: 13.64px; line-height: 1; }
+      .credit svg { opacity: .72; }
       @media (min-width: 640px) { body { padding: 28px 32px; } .name { font-size: 17px; } h1 { font-size: 36px; } }
     </style>
   </head>
@@ -53,7 +56,7 @@ export function renderErrorPage(): string {
         <button class="btn primary" type="button" onclick="location.reload()">Reload</button>
       </div>
     </main>
-    <footer><a class="credit" href="${SITE.credit.href}">${SITE.credit.label}</a></footer>
+    <footer><a class="credit" href="${SITE.credit.href}"><span class="by">Made by</span><span class="mark">${SITE.credit.label}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a></footer>
   </body>
 </html>`;
 }

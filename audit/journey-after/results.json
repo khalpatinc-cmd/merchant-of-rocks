@@ -3,7 +3,13 @@
   "id": "T1",
   "name": "First paint under 2.5 s on the throttled phone, and never white",
   "pass": true,
-  "detail": "FCP 652 ms; hint on screen at 203 ms; canvas mounted at 5789 ms; GLB done at 5709 ms; pixel at 1 s rgb(19,21,18)"
+  "detail": "FCP 596 ms; hint on screen at 8319 ms; canvas mounted at 5492 ms; GLB done at 5678 ms; pixel at 1 s rgb(19,21,18)"
+ },
+ {
+  "id": "T15",
+  "name": "Loading: \"Loading the pendant\" until the stones are set, then the drag hint, never both",
+  "pass": true,
+  "detail": "loading line from 177 ms; drag hint from 8319 ms; both at once: never"
  },
  {
   "id": "T2",
@@ -27,13 +33,13 @@
   "id": "T13",
   "name": "Tap answers (input delay) and longest task, throttled phone",
   "pass": null,
-  "detail": "event timing [name, duration, input delay]: [[\"pointerover\",464,435],[\"pointerenter\",464,435],[\"pointerenter\",464,435],[\"pointerenter\",464,435],[\"pointerenter\",464,435],[\"pointerdown\",240,89],[\"pointerup\",112,51],[\"click\",112,56]]; longest task 1237 ms over 165 long tasks (software WebGL)"
+  "detail": "event timing [name, duration, input delay]: [[\"pointerover\",424,413],[\"pointerenter\",424,413],[\"pointerenter\",424,413],[\"pointerenter\",424,413],[\"pointerenter\",424,413],[\"pointerdown\",216,78],[\"pointerup\",96,44],[\"click\",96,47]]; longest task 1271 ms over 172 long tasks (software WebGL)"
  },
  {
   "id": "T14",
   "name": "Bytes on first load",
   "pass": null,
-  "detail": "1086 kB in 10 requests; audio-XbLxVeXe.js 2kB@470ms, routes-LCWN2emh.js 43kB@1275ms, index-Ba3FmT8p.js 109kB@1919ms, Experience-BJEgMVJu.js 322kB@5599ms"
+  "detail": "1087 kB in 10 requests; audio-CJkaxKZc.js 2kB@436ms, routes-B-EjL2OR.js 43kB@1237ms, index-BpwpSZN0.js 110kB@1888ms, Experience-DLRs4Tg1.js 322kB@5480ms"
  },
  {
   "id": "T0",
@@ -45,19 +51,25 @@
   "id": "T4",
   "name": "At 390x844 the whole bird is on screen at rest",
   "pass": true,
-  "detail": "bright pixels at the side edges 0, inside 32175"
+  "detail": "bright pixels at the side edges 0, inside 37121"
+ },
+ {
+  "id": "T17",
+  "name": "At 390, over 6 s of idle sway, no bird or chain pixels behind the words, the rail or the credit",
+  "pass": true,
+  "detail": "header (16,691 358x105): 0; nav (16,267 62x311): 0; a.credit-link (8,792 214x52): 0"
  },
  {
   "id": "T10",
   "name": "Reduced motion: no idle sway, drag still moves the bird",
   "pass": true,
-  "detail": "pixels changed over 2 s idle 0.33% (sparkle only); pixels changed by a drag 8.9%"
+  "detail": "pixels changed over 2 s idle 0.29% (sparkle only); pixels changed by a drag 9.6%"
  },
  {
   "id": "T10x",
   "name": "Comparison: idle change over 2 s with motion allowed",
   "pass": null,
-  "detail": "4.86% of pixels"
+  "detail": "5.38% of pixels"
  },
  {
   "id": "T3b",
@@ -67,29 +79,64 @@
  },
  {
   "id": "T6",
-  "name": "Credit visible at 1440 and 390, links to khalpatinc.com",
+  "name": "Credit at 1440 (390 is checked in T7b): \"Made by Khalpat Inc.\", wordmark in DotMatrix 13.64 px, links to khalpatinc.com",
   "pass": true,
-  "detail": "font Khalpat DotMatrix 13.64 px"
+  "detail": {
+   "text": "Made byKhalpat Inc.",
+   "href": "https://khalpatinc.com/",
+   "onScreen": true,
+   "font": true,
+   "h": 44
+  }
  },
  {
-  "id": "T8",
-  "name": "Keyboard: focus visible on every control (2 px, accent)",
+  "id": "T16",
+  "name": "Collections named: at 1440 the rail shows all four names; no control is a bare number",
   "pass": true,
   "detail": [
    {
-    "el": "Reset the pendant to the centre",
-    "outline": "solid 2px rgb(198, 254, 30) +3px"
+    "label": "Pulses",
+    "text": "Pulses"
    },
    {
-    "el": "Mute sound",
-    "outline": "solid 2px rgb(198, 254, 30) +3px"
+    "label": "Terminal",
+    "text": "Terminal"
    },
+   {
+    "label": "Bumblebee",
+    "text": "Bumblebee"
+   },
+   {
+    "label": "Bubblegum",
+    "text": "Bubblegum"
+   }
+  ]
+ },
+ {
+  "id": "T18",
+  "name": "Cursor: grab over the bird, grabbing while held, back to normal away from it",
+  "pass": true,
+  "detail": "over the bird \"grab\", held \"grabbing\", away \"\""
+ },
+ {
+  "id": "T8",
+  "name": "Keyboard: collections, Reset, Mute, credit in that order, focus visible on each (2 px, accent)",
+  "pass": true,
+  "detail": [
    {
     "el": "Pulses",
     "outline": "solid 2px rgb(198, 254, 30) +3px"
    },
    {
-    "el": "Khalpat Inc.",
+    "el": "Reset: bring the bird back to the centre",
+    "outline": "solid 2px rgb(198, 254, 30) +3px"
+   },
+   {
+    "el": "Sound is on. Mute the clink",
+    "outline": "solid 2px rgb(198, 254, 30) +3px"
+   },
+   {
+    "el": "Made byKhalpat Inc.",
     "outline": "solid 2px rgb(198, 254, 30) +3px"
    }
   ]
@@ -102,90 +149,112 @@
  },
  {
   "id": "T7",
-  "name": "Contrast 4.5:1 or more in all four collections (status, subtitle, hint before/after, count, credit)",
+  "name": "Contrast 4.5:1 or more in all four collections (take-home line, collection name, hint, count, credit, rail names, Reset)",
   "pass": true,
   "detail": [
    {
     "id": "pulses",
     "status": 9.11,
-    "subtitle": 5.75,
-    "hint": 8.97,
-    "count": 5.82,
-    "credit": 10.23,
-    "hintAfter": 5.82
+    "collection": 9.23,
+    "hint": 9.43,
+    "count": 6.77,
+    "madeBy": 9.48,
+    "credit": 18.25,
+    "railName": 9.76,
+    "reset": 10.47
    },
    {
     "id": "terminal",
     "status": 8.12,
-    "subtitle": 5.13,
-    "hint": 7.86,
-    "count": 5.13,
-    "credit": 8.95,
-    "hintAfter": 5.13
+    "collection": 8.18,
+    "hint": 8.27,
+    "count": 5.95,
+    "madeBy": 8.29,
+    "credit": 15.88,
+    "railName": 8.69,
+    "reset": 9.3
    },
    {
     "id": "bumblebee",
     "status": 8.97,
-    "subtitle": 5.69,
-    "hint": 8.92,
-    "count": 5.78,
-    "credit": 10.18,
-    "hintAfter": 5.78
+    "collection": 9.09,
+    "hint": 9.4,
+    "count": 6.72,
+    "madeBy": 9.41,
+    "credit": 18.13,
+    "railName": 9.24,
+    "reset": 10.04
    },
    {
     "id": "bubblegum",
-    "status": 8.59,
-    "subtitle": 5.44,
-    "hint": 8.5,
-    "count": 5.52,
-    "credit": 9.7,
-    "hintAfter": 5.52
+    "status": 8.57,
+    "collection": 8.7,
+    "hint": 8.96,
+    "count": 6.42,
+    "madeBy": 8.97,
+    "credit": 17.28,
+    "railName": 9.24,
+    "reset": 9.95
    }
   ]
  },
  {
   "id": "T7b",
-  "name": "Phone: hint, credit and status line at 4.5:1 or more in all four collections",
+  "name": "Phone: hint, credit, take-home line and collection name at 4.5:1 or more in all four collections; credit on screen",
   "pass": true,
-  "detail": [
-   {
-    "id": "pulses",
-    "hint": 8.96,
-    "credit": 10.22,
-    "status": 8.78
-   },
-   {
-    "id": "terminal",
-    "hint": 7.84,
-    "credit": 8.93,
-    "status": 7.91
-   },
-   {
-    "id": "bumblebee",
-    "hint": 8.91,
-    "credit": 10.17,
-    "status": 8.55
-   },
-   {
-    "id": "bubblegum",
-    "hint": 8.5,
-    "credit": 9.69,
-    "status": 8.29
+  "detail": {
+   "rows": [
+    {
+     "id": "pulses",
+     "hint": 9.43,
+     "madeBy": 9.45,
+     "credit": 18.04,
+     "status": 9.45,
+     "collection": 9.45
+    },
+    {
+     "id": "terminal",
+     "hint": 8.24,
+     "madeBy": 8.27,
+     "credit": 15.8,
+     "status": 8.27,
+     "collection": 8.27
+    },
+    {
+     "id": "bumblebee",
+     "hint": 9.35,
+     "madeBy": 9.4,
+     "credit": 18.11,
+     "status": 9.4,
+     "collection": 9.4
+    },
+    {
+     "id": "bubblegum",
+     "hint": 8.93,
+     "madeBy": 8.96,
+     "credit": 17.26,
+     "status": 8.96,
+     "collection": 8.96
+    }
+   ],
+   "credit": {
+    "href": "https://khalpatinc.com/",
+    "onScreen": true
    }
-  ]
+  }
  },
  {
   "id": "T12",
   "name": "Touch targets 44 px or more at 390",
   "pass": true,
   "detail": [
-   "Reset the pendant to the centre: drawn 40x40, 44 px hit yes",
-   "Mute sound: drawn 40x40, 44 px hit yes",
-   "Pulses: drawn 44x33, 44 px hit yes",
-   "Terminal: drawn 44x33, 44 px hit yes",
-   "Bumblebee: drawn 44x33, 44 px hit yes",
-   "Bubblegum: drawn 44x33, 44 px hit yes",
-   "Khalpat Inc.: drawn 119x44, 44 px hit yes"
+   "Pulses: drawn 44x44, 44 px hit yes",
+   "Terminal: drawn 44x44, 44 px hit yes",
+   "Bumblebee: drawn 44x44, 44 px hit yes",
+   "Bubblegum: drawn 44x44, 44 px hit yes",
+   "Reset: bring the bird back to the centre: drawn 44x44, 44 px hit yes",
+   "Sound is on. Mute the clink: drawn 44x44, 44 px hit yes",
+   "Made byKhalpat Inc.: drawn 210x44, 44 px hit yes"
   ]
  },
  {

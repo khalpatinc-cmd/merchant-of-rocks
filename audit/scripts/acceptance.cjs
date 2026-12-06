@@ -72,6 +72,27 @@ async function bgBehind(page, selectorFn) {
 }
 const markByText = (txt) => `(() => { const el = [...document.querySelectorAll('body *')].find((e) => e.children.length === 0 && e.textContent.trim().startsWith(${JSON.stringify(txt)}) && e.getBoundingClientRect().width > 0 && getComputedStyle(e).display !== 'none'); if (!el) return null; el.setAttribute('data-probe', '1'); let op = 1, e = el; while (e) { op *= +getComputedStyle(e).opacity; e = e.parentElement; } const r = el.getBoundingClientRect(); window.__op = op; return { x: Math.max(0, r.x), y: Math.max(0, r.y), width: r.width, height: r.height }; })()`;
 
+// Same as markByText, for an element found by CSS selector (the first visible match).
+const markBySel = (sel) => `(() => { const el = [...document.querySelectorAll(${JSON.stringify(sel)})].find((e) => e.getBoundingClientRect().width > 0 && getComputedStyle(e).display !== 'none'); if (!el) return null; el.setAttribute('data-probe', '1'); let op = 1, e = el; while (e) { op *= +getComputedStyle(e).opacity; e = e.parentElement; } const r = el.getBoundingClientRect(); window.__op = op; return { x: Math.max(0, r.x), y: Math.max(0, r.y), width: r.width, height: r.height }; })()`;
+// Bright pixels (the bird and chain) inside boxes, with the chrome hidden. Boxes in CSS px.
+async function brightIn(page, boxes, frames, gap) {
+  await page.evaluate(() => { const ui = document.querySelector('.z-10'); if (ui) ui.style.visibility = 'hidden'; });
+  const counts = boxes.map(() => 0);
+  for (let f = 0; f < frames; f++) {
+    const img = PNG.sync.read(await page.screenshot());
+    const s = img.width / 390 > 1.5 ? 2 : 1;
+    boxes.forEach((b, k) => {
+      for (let y = Math.floor(b.y * s); y < Math.ceil((b.y + b.height) * s); y++) for (let x = Math.floor(b.x * s); x < Math.ceil((b.x + b.width) * s); x++) {
+        const i = (y * img.width + x) * 4;
+        if (img.data[i] + img.data[i + 1] + img.data[i + 2] > 300) counts[k]++;
+      }
+    });
+    if (gap) await page.waitForTimeout(gap);
+  }
+  await page.evaluate(() => { const ui = document.querySelector('.z-10'); if (ui) ui.style.visibility = ''; });
+  return counts;
+}
+
 (async () => {
   const browser = await chromium.launch();
 
@@ -88,12 +109,17 @@ const markByText = (txt) => `(() => { const el = [...document.querySelectorAll('
     page.on('requestfinished', async (r) => { const s = await r.sizes().catch(() => null); reqs.push({ url: r.url(), ms: Date.now() - t0, bytes: s ? s.responseBodySize + s.responseHeadersSize : 0 }); });
     await throttle(page);
     await page.goto(base + '/', { waitUntil: 'commit' });
-    let hintAt = null, canvasAt = null, s1 = false, s25 = false;
+    let hintAt = null, canvasAt = null, loadingAt = null, bothAt = null, s1 = false, s25 = false;
     while (Date.now() - t0 < 60000) {
       const t = Date.now() - t0;
       if (!s1 && t >= 1000) { s1 = true; await shot(page, 'T1a-phone-1s'); }
       if (!s25 && t >= 2500) { s25 = true; await shot(page, 'T1b-phone-2_5s'); }
-      if (hintAt === null && (await page.evaluate(VISIBLE, 'Drag and fling the bird').catch(() => false))) hintAt = t;
+      const hintNow = await page.evaluate(VISIBLE, 'Drag and fling the bird').catch(() => false);
+      const loadingNow = await page.evaluate(VISIBLE, 'Loading the pendant').catch(() => false);
+      if (hintAt === null && hintNow) hintAt = t;
+      if (loadingAt === null && loadingNow) loadingAt = t;
+      if (bothAt === null && hintNow && loadingNow) bothAt = t;
+      if (s25 && !loadingNow && loadingAt !== null && hintAt === null && t > 30000) break;
       if (canvasAt === null && (await page.evaluate(() => !!document.querySelector('canvas')).catch(() => false))) canvasAt = t;
       const glb = reqs.find((r) => /dodo\.glb/.test(r.url));
       if (canvasAt && glb && t > glb.ms + 7000 && s25) break;
@@ -106,6 +132,8 @@ const markByText = (txt) => `(() => { const el = [...document.querySelectorAll('
     const px1 = [p1.data[i1], p1.data[i1 + 1], p1.data[i1 + 2]];
     rec('T1', 'First paint under 2.5 s on the throttled phone, and never white', paint['first-contentful-paint'] < 2500 && Lum(px1) < 0.05,
       `FCP ${paint['first-contentful-paint']} ms; hint on screen at ${hintAt} ms; canvas mounted at ${canvasAt} ms; GLB done at ${reqs.find((r) => /dodo\.glb/.test(r.url))?.ms} ms; pixel at 1 s rgb(${px1})`);
+    rec('T15', 'Loading: "Loading the pendant" until the stones are set, then the drag hint, never both', loadingAt !== null && hintAt !== null && loadingAt < hintAt && bothAt === null,
+      `loading line from ${loadingAt} ms; drag hint from ${hintAt} ms; both at once: ${bothAt === null ? 'never' : bothAt + ' ms'}`);
     await shot(page, 'T2a-phone-hint-before-drag');
     const hintBefore = await page.evaluate(VISIBLE, 'Drag and fling the bird');
     const sw = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -155,6 +183,24 @@ const markByText = (txt) => `(() => { const el = [...document.querySelectorAll('
       if (img.data[i] + img.data[i + 1] + img.data[i + 2] > 240) { if (x < 8 || x >= img.width - 8) edge++; else inner++; }
     }
     rec('T4', 'At 390x844 the whole bird is on screen at rest', edge === 0 && inner > 1000, `bright pixels at the side edges ${edge}, inside ${inner}`);
+    await ctx.close();
+  }
+  // ===== T17: at 390, over idle sway, the bird and chain never pass behind the words or the rail =====
+  {
+    const ctx = await browser.newContext({ ...phone, deviceScaleFactor: 1 });
+    const page = await ctx.newPage();
+    await load(page, base + '/');
+    const boxes = await page.evaluate(() => ['header', 'nav', 'a.credit-link'].map((q) => { const r = document.querySelector(q).getBoundingClientRect(); return { q, x: Math.max(0, r.x - 4), y: Math.max(0, r.y - 4), width: r.width + 8, height: r.height + 8 }; }));
+    const counts = await brightIn(page, boxes, 40, 150);
+    rec('T17', 'At 390, over 6 s of idle sway, no bird or chain pixels behind the words, the rail or the credit', counts.every((c) => c === 0),
+      boxes.map((b, k) => `${b.q} (${Math.round(b.x)},${Math.round(b.y)} ${Math.round(b.width)}x${Math.round(b.height)}): ${counts[k]}`).join('; '));
+    await ctx.close();
+  }
+  {
+    const ctx = await browser.newContext({ ...phone, reducedMotion: 'reduce' });
+    const page = await ctx.newPage();
+    await load(page, base + '/');
+    await page.waitForTimeout(3000);
 
     // ===== T10: reduced motion: no idle sway; drag still works =====
     const a = await page.screenshot({ path: path.join(out, 'T10a-reduced-motion.png') });
@@ -196,16 +242,30 @@ const markByText = (txt) => `(() => { const el = [...document.querySelectorAll('
     await load(page, base + '/');
     await shot(page, 'T3b-desktop-1440');
     rec('T3b', 'Take-home line visible at 1440', await page.evaluate(VISIBLE, 'A design-engineer take-home for Dodo Payments, 2026. Not an official Dodo product.'), '');
-    rec('T6', 'Credit visible at 1440 and 390, links to khalpatinc.com', await page.evaluate(() => { const a = [...document.querySelectorAll('a')].find((x) => x.textContent.trim() === 'Khalpat Inc.'); if (!a) return false; const r = a.getBoundingClientRect(); return a.href === 'https://khalpatinc.com/' && r.bottom <= innerHeight && r.right <= innerWidth && getComputedStyle(a).fontFamily.includes('DotMatrix') && getComputedStyle(a).fontSize === '13.64px'; }), 'font Khalpat DotMatrix 13.64 px');
+    const CREDIT = () => { const a = document.querySelector('a.credit-link'); if (!a) return null; const mark = [...a.querySelectorAll('span')].find((x) => x.textContent.trim() === 'Khalpat Inc.'); const r = a.getBoundingClientRect(); return { text: a.textContent.trim(), href: a.href, onScreen: r.bottom <= innerHeight && r.right <= innerWidth && r.left >= 0, font: mark && getComputedStyle(mark).fontFamily.includes('DotMatrix') && getComputedStyle(mark).fontSize === '13.64px', h: Math.round(r.height) }; };
+    const c1440 = await page.evaluate(CREDIT);
+    rec('T6', 'Credit at 1440 (390 is checked in T7b): "Made by Khalpat Inc.", wordmark in DotMatrix 13.64 px, links to khalpatinc.com', !!c1440 && c1440.text === 'Made byKhalpat Inc.' && c1440.href === 'https://khalpatinc.com/' && c1440.onScreen && c1440.font && c1440.h >= 44, c1440);
+    // T16: every collection named in the rail at 1440
+    const names = await page.evaluate(() => [...document.querySelectorAll('[role=radio]')].map((b) => ({ label: b.getAttribute('aria-label'), text: b.textContent.trim() })));
+    rec('T16', 'Collections named: at 1440 the rail shows all four names; no control is a bare number', names.length === 4 && names.every((n) => n.text === n.label), names);
+    // T18: grab cursor over the bird
+    await page.mouse.move(720, 420); await page.waitForTimeout(300);
+    const hover = await page.evaluate(() => document.querySelector('canvas').style.cursor);
+    await page.mouse.down(); await page.mouse.move(700, 400); await page.waitForTimeout(200);
+    const held = await page.evaluate(() => document.querySelector('canvas').style.cursor);
+    await page.mouse.up(); await page.mouse.move(1300, 300); await page.waitForTimeout(300);
+    const away = await page.evaluate(() => document.querySelector('canvas').style.cursor);
+    rec('T18', 'Cursor: grab over the bird, grabbing while held, back to normal away from it', hover === 'grab' && held === 'grabbing' && away === '', `over the bird "${hover}", held "${held}", away "${away}"`);
+    await page.reload(); await page.waitForSelector('canvas'); await page.waitForTimeout(4000);
     // T8 keyboard focus: every stop shows a 2 px outline in the accent colour.
     const stops = [];
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 6; i++) {
       await page.keyboard.press('Tab');
       if (await page.evaluate(() => document.activeElement === document.body)) break;
       stops.push(await page.evaluate(() => { const a = document.activeElement; const cs = getComputedStyle(a); return { el: a.getAttribute('aria-label') || a.textContent.trim(), outline: `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor} +${cs.outlineOffset}` }; }));
-      if (i === 2) await shot(page, 'T8-desktop-focus-switcher');
+      if (i === 0) await shot(page, 'T8-desktop-focus-switcher');
     }
-    rec('T8', 'Keyboard: focus visible on every control (2 px, accent)', stops.every((s) => /solid 2px/.test(s.outline)), stops);
+    rec('T8', 'Keyboard: collections, Reset, Mute, credit in that order, focus visible on each (2 px, accent)', stops.length === 4 && stops.every((s) => /solid 2px/.test(s.outline)), stops);
     // T9 debug keys
     await page.keyboard.press('KeyD');
     await page.waitForTimeout(300);
@@ -225,8 +285,7 @@ const markByText = (txt) => `(() => { const el = [...document.querySelectorAll('
       await shot(page, `T7-desktop-${id}`);
       const fg = hex(FG[id]);
       const row = { id };
-      for (const [k, txt] of [['status', 'A design-engineer'], ['subtitle', 'Dodo Payments'], ['hint', 'Drag & fling'], ['count', null], ['credit', 'Khalpat Inc.']]) {
-        const sel = txt ? markByText(txt) : `(() => { const el = [...document.querySelectorAll('div')].find((e) => /stones set$/.test(e.textContent.trim()) && e.children.length === 0); if (!el) return null; el.setAttribute('data-probe','1'); let op=1,e=el; while(e){op*=+getComputedStyle(e).opacity;e=e.parentElement;} window.__op=op; const r=el.getBoundingClientRect(); return {x:r.x,y:r.y,width:r.width,height:r.height}; })()`;
+      for (const [k, sel] of [['status', markByText('A design-engineer')], ['collection', markBySel('[data-collection-name]')], ['hint', markByText('Drag and fling')], ['count', markByText('2,156 stones set')], ['madeBy', markByText('Made by')], ['credit', markByText('Khalpat Inc.')], ['railName', markBySel('[role=radio][aria-checked=false] span.md\\:inline')], ['reset', markByText('Reset')]]) {
         const bg = await bgBehind(page, sel);
         const op = await page.evaluate(() => window.__op);
         if (!bg) { row[k] = 'missing'; continue; }
@@ -235,17 +294,8 @@ const markByText = (txt) => `(() => { const el = [...document.querySelectorAll('
       }
       rows.push(row);
     }
-    // The hint's faded state (after the first interaction): press Space to toss, then measure.
-    await page.keyboard.press('Space'); await page.waitForTimeout(900);
-    for (const [i, id] of THEMES.entries()) {
-      await page.keyboard.press('Digit' + (i + 1)); await page.waitForTimeout(1300);
-      const bg = await bgBehind(page, markByText('Drag & fling'));
-      const op = await page.evaluate(() => window.__op);
-      const fg = hex(FG[id]);
-      rows[i].hintAfter = +ratio(fg.map((c, j) => c * op + bg[j] * (1 - op)), bg).toFixed(2);
-    }
     const all = rows.flatMap((r) => Object.entries(r).filter(([k]) => k !== 'id').map(([, v]) => v));
-    rec('T7', 'Contrast 4.5:1 or more in all four collections (status, subtitle, hint before/after, count, credit)', all.every((v) => typeof v === 'number' && v >= 4.5), rows);
+    rec('T7', 'Contrast 4.5:1 or more in all four collections (take-home line, collection name, hint, count, credit, rail names, Reset)', all.every((v) => typeof v === 'number' && v >= 4.5), rows);
     await ctx.close();
   }
 
@@ -261,15 +311,16 @@ const markByText = (txt) => `(() => { const el = [...document.querySelectorAll('
       if (i === 0) await shot(page, 'T6-phone-credit-and-status');
       const fg = hex(FG[id]);
       const row = { id };
-      for (const [k, txt] of [['hint', 'Drag and fling'], ['credit', 'Khalpat Inc.'], ['status', 'A design-engineer']]) {
-        const bg = await bgBehind(page, markByText(txt));
+      for (const [k, sel] of [['hint', markByText('Drag and fling')], ['madeBy', markByText('Made by')], ['credit', markByText('Khalpat Inc.')], ['status', markByText('A design-engineer')], ['collection', markBySel('[data-collection-name]')]]) {
+        const bg = await bgBehind(page, sel);
         const op = await page.evaluate(() => window.__op);
         row[k] = +ratio(fg.map((c, j) => c * op + bg[j] * (1 - op)), bg).toFixed(2);
       }
       rows.push(row);
     }
-    const all = rows.flatMap((r) => [r.hint, r.credit, r.status]);
-    rec('T7b', 'Phone: hint, credit and status line at 4.5:1 or more in all four collections', all.every((v) => v >= 4.5), rows);
+    const all = rows.flatMap((r) => [r.hint, r.madeBy, r.credit, r.status, r.collection]);
+    const c390 = await page.evaluate(() => { const a = document.querySelector('a.credit-link'); const r = a.getBoundingClientRect(); return { href: a.href, onScreen: r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth }; });
+    rec('T7b', 'Phone: hint, credit, take-home line and collection name at 4.5:1 or more in all four collections; credit on screen', all.every((v) => v >= 4.5) && c390.onScreen && c390.href === 'https://khalpatinc.com/', { rows, credit: c390 });
     // T12 touch targets: every control answers a tap anywhere in a 44 px square around its centre.
     const targets = await page.evaluate(() => [...document.querySelectorAll('button, a')].map((el) => {
       const r = el.getBoundingClientRect(); const cx = r.x + r.width / 2, cy = r.y + r.height / 2;

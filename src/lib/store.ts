@@ -16,9 +16,6 @@ interface ToyState {
   debugAllowed: boolean;
   /** WebGL: pending until the canvas starts, then ok, unavailable or lost. */
   gl: GlState;
-  /** Review only: shift the bird right on narrow screens to clear a title at the top. */
-  shiftBird: boolean;
-  setShiftBird: (v: boolean) => void;
   setGl: (v: GlState) => void;
   setReducedMotion: (v: boolean) => void;
   setDebugAllowed: (v: boolean) => void;
@@ -46,8 +43,6 @@ export const useToyStore = create<ToyState>((set) => ({
   reducedMotion: false,
   debugAllowed: false,
   gl: "pending",
-  shiftBird: false,
-  setShiftBird: (shiftBird) => set({ shiftBird }),
   setGl: (gl) => set({ gl }),
   setReducedMotion: (reducedMotion) => set({ reducedMotion }),
   setDebugAllowed: (debugAllowed) => set({ debugAllowed }),
