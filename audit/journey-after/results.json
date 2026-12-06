@@ -1,0 +1,297 @@
+[
+ {
+  "id": "T1",
+  "name": "First paint under 2.5 s on the throttled phone, and never white",
+  "pass": true,
+  "detail": "FCP 596 ms; hint on screen at 8319 ms; canvas mounted at 5492 ms; GLB done at 5678 ms; pixel at 1 s rgb(19,21,18)"
+ },
+ {
+  "id": "T15",
+  "name": "Loading: \"Loading the pendant\" until the stones are set, then the drag hint, never both",
+  "pass": true,
+  "detail": "loading line from 177 ms; drag hint from 8319 ms; both at once: never"
+ },
+ {
+  "id": "T2",
+  "name": "At 390x844: hint before the first drag, gone after; drag swings the bird; no sideways scroll",
+  "pass": true,
+  "detail": "hint before true, after false; scrollWidth 390; shots T2a/T2b/T2c"
+ },
+ {
+  "id": "T3a",
+  "name": "Take-home line visible at 390",
+  "pass": true,
+  "detail": "A design-engineer take-home for Dodo Payments, 2026. Not an official Dodo product."
+ },
+ {
+  "id": "T11",
+  "name": "Fonts self-hosted: no Google Fonts request",
+  "pass": true,
+  "detail": "google requests 0; local fonts khalpat-dotmatrix.woff2, hanken-grotesk-latin-var.woff2"
+ },
+ {
+  "id": "T13",
+  "name": "Tap answers (input delay) and longest task, throttled phone",
+  "pass": null,
+  "detail": "event timing [name, duration, input delay]: [[\"pointerover\",424,413],[\"pointerenter\",424,413],[\"pointerenter\",424,413],[\"pointerenter\",424,413],[\"pointerenter\",424,413],[\"pointerdown\",216,78],[\"pointerup\",96,44],[\"click\",96,47]]; longest task 1271 ms over 172 long tasks (software WebGL)"
+ },
+ {
+  "id": "T14",
+  "name": "Bytes on first load",
+  "pass": null,
+  "detail": "1087 kB in 10 requests; audio-CJkaxKZc.js 2kB@436ms, routes-B-EjL2OR.js 43kB@1237ms, index-BpwpSZN0.js 110kB@1888ms, Experience-DLRs4Tg1.js 322kB@5480ms"
+ },
+ {
+  "id": "T0",
+  "name": "No console errors on first visit",
+  "pass": true,
+  "detail": []
+ },
+ {
+  "id": "T4",
+  "name": "At 390x844 the whole bird is on screen at rest",
+  "pass": true,
+  "detail": "bright pixels at the side edges 0, inside 37121"
+ },
+ {
+  "id": "T17",
+  "name": "At 390, over 6 s of idle sway, no bird or chain pixels behind the words, the rail or the credit",
+  "pass": true,
+  "detail": "header (16,691 358x105): 0; nav (16,267 62x311): 0; a.credit-link (8,792 214x52): 0"
+ },
+ {
+  "id": "T10",
+  "name": "Reduced motion: no idle sway, drag still moves the bird",
+  "pass": true,
+  "detail": "pixels changed over 2 s idle 0.29% (sparkle only); pixels changed by a drag 9.6%"
+ },
+ {
+  "id": "T10x",
+  "name": "Comparison: idle change over 2 s with motion allowed",
+  "pass": null,
+  "detail": "5.38% of pixels"
+ },
+ {
+  "id": "T3b",
+  "name": "Take-home line visible at 1440",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "T6",
+  "name": "Credit at 1440 (390 is checked in T7b): \"Made by Khalpat Inc.\", wordmark in DotMatrix 13.64 px, links to khalpatinc.com",
+  "pass": true,
+  "detail": {
+   "text": "Made byKhalpat Inc.",
+   "href": "https://khalpatinc.com/",
+   "onScreen": true,
+   "font": true,
+   "h": 44
+  }
+ },
+ {
+  "id": "T16",
+  "name": "Collections named: at 1440 the rail shows all four names; no control is a bare number",
+  "pass": true,
+  "detail": [
+   {
+    "label": "Pulses",
+    "text": "Pulses"
+   },
+   {
+    "label": "Terminal",
+    "text": "Terminal"
+   },
+   {
+    "label": "Bumblebee",
+    "text": "Bumblebee"
+   },
+   {
+    "label": "Bubblegum",
+    "text": "Bubblegum"
+   }
+  ]
+ },
+ {
+  "id": "T18",
+  "name": "Cursor: grab over the bird, grabbing while held, back to normal away from it",
+  "pass": true,
+  "detail": "over the bird \"grab\", held \"grabbing\", away \"\""
+ },
+ {
+  "id": "T8",
+  "name": "Keyboard: collections, Reset, Mute, credit in that order, focus visible on each (2 px, accent)",
+  "pass": true,
+  "detail": [
+   {
+    "el": "Pulses",
+    "outline": "solid 2px rgb(198, 254, 30) +3px"
+   },
+   {
+    "el": "Reset: bring the bird back to the centre",
+    "outline": "solid 2px rgb(198, 254, 30) +3px"
+   },
+   {
+    "el": "Sound is on. Mute the clink",
+    "outline": "solid 2px rgb(198, 254, 30) +3px"
+   },
+   {
+    "el": "Made byKhalpat Inc.",
+    "outline": "solid 2px rgb(198, 254, 30) +3px"
+   }
+  ]
+ },
+ {
+  "id": "T9",
+  "name": "D and R only with ?debug",
+  "pass": true,
+  "detail": "D without ?debug shows overlay: false; with ?debug: true"
+ },
+ {
+  "id": "T7",
+  "name": "Contrast 4.5:1 or more in all four collections (take-home line, collection name, hint, count, credit, rail names, Reset)",
+  "pass": true,
+  "detail": [
+   {
+    "id": "pulses",
+    "status": 9.11,
+    "collection": 9.23,
+    "hint": 9.43,
+    "count": 6.77,
+    "madeBy": 9.48,
+    "credit": 18.25,
+    "railName": 9.76,
+    "reset": 10.47
+   },
+   {
+    "id": "terminal",
+    "status": 8.12,
+    "collection": 8.18,
+    "hint": 8.27,
+    "count": 5.95,
+    "madeBy": 8.29,
+    "credit": 15.88,
+    "railName": 8.69,
+    "reset": 9.3
+   },
+   {
+    "id": "bumblebee",
+    "status": 8.97,
+    "collection": 9.09,
+    "hint": 9.4,
+    "count": 6.72,
+    "madeBy": 9.41,
+    "credit": 18.13,
+    "railName": 9.24,
+    "reset": 10.04
+   },
+   {
+    "id": "bubblegum",
+    "status": 8.57,
+    "collection": 8.7,
+    "hint": 8.96,
+    "count": 6.42,
+    "madeBy": 8.97,
+    "credit": 17.28,
+    "railName": 9.24,
+    "reset": 9.95
+   }
+  ]
+ },
+ {
+  "id": "T7b",
+  "name": "Phone: hint, credit, take-home line and collection name at 4.5:1 or more in all four collections; credit on screen",
+  "pass": true,
+  "detail": {
+   "rows": [
+    {
+     "id": "pulses",
+     "hint": 9.43,
+     "madeBy": 9.45,
+     "credit": 18.04,
+     "status": 9.45,
+     "collection": 9.45
+    },
+    {
+     "id": "terminal",
+     "hint": 8.24,
+     "madeBy": 8.27,
+     "credit": 15.8,
+     "status": 8.27,
+     "collection": 8.27
+    },
+    {
+     "id": "bumblebee",
+     "hint": 9.35,
+     "madeBy": 9.4,
+     "credit": 18.11,
+     "status": 9.4,
+     "collection": 9.4
+    },
+    {
+     "id": "bubblegum",
+     "hint": 8.93,
+     "madeBy": 8.96,
+     "credit": 17.26,
+     "status": 8.96,
+     "collection": 8.96
+    }
+   ],
+   "credit": {
+    "href": "https://khalpatinc.com/",
+    "onScreen": true
+   }
+  }
+ },
+ {
+  "id": "T12",
+  "name": "Touch targets 44 px or more at 390",
+  "pass": true,
+  "detail": [
+   "Pulses: drawn 44x44, 44 px hit yes",
+   "Terminal: drawn 44x44, 44 px hit yes",
+   "Bumblebee: drawn 44x44, 44 px hit yes",
+   "Bubblegum: drawn 44x44, 44 px hit yes",
+   "Reset: bring the bird back to the centre: drawn 44x44, 44 px hit yes",
+   "Sound is on. Mute the clink: drawn 44x44, 44 px hit yes",
+   "Made byKhalpat Inc.: drawn 210x44, 44 px hit yes"
+  ]
+ },
+ {
+  "id": "T5a",
+  "name": "/nope returns 404 with the toy look and the credit",
+  "pass": true,
+  "detail": "status 404"
+ },
+ {
+  "id": "T5b",
+  "name": "A forced error (3D chunk blocked) shows the error state in the collection look, with the credit",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "T5c",
+  "name": "Reload recovers once the network does",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "id": "T6b",
+  "name": "og:image absolute, served as an image, under 300 KB; canonical and theme-color set",
+  "pass": true,
+  "detail": {
+   "title": "Merchant of Rocks · a Dodo Payments take-home by Khalpat Inc.",
+   "ogImage": "https://merchant-of-rocks.khalpatinc.workers.dev/og.jpg",
+   "canonical": "https://merchant-of-rocks.khalpatinc.workers.dev/",
+   "themeColor": "#08090a",
+   "description": "Drag, fling and re-theme a pavé-set dodo pendant on a Cuban chain. A design-engineer take-home for Dodo Payments by Khalpat Inc.",
+   "servedHere": "200 image/jpeg 96287 B"
+  }
+ },
+ {
+  "id": "T4b",
+  "name": "WebGL disabled: the still and its line show, nothing throws",
+  "pass": true,
+  "detail": "still true, line true, page errors []"
+ }
+]

@@ -1,0 +1,6 @@
+// Cloudflare Workers Builds checks that this name matches the Worker in the
+// dashboard. Nitro merges this file into the config it writes at build time
+// (.output/server/wrangler.json), so only the name lives here.
+{
+  "name": "merchant-of-rocks"
+}

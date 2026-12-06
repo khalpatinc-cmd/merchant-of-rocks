@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer, PerformanceMonitor } from "@react-three/drei";
@@ -40,6 +40,32 @@ function ThemeDriver() {
   );
 }
 
+/**
+ * Pulls the camera back on tall, narrow screens until CONFIG.camera.minHalfWidth
+ * fits across, so a phone shows the whole bird. Wide screens keep the
+ * configured camera.
+ */
+function CameraFit() {
+  const size = useThree((s) => s.size);
+  const target = useMemo(() => {
+    const baseZ = CONFIG.camera.position[2];
+    const baseX = CONFIG.camera.position[0];
+    if (size.height === 0) return { x: baseX, z: baseZ };
+    const aspect = size.width / size.height;
+    const halfTan = Math.tan(THREE.MathUtils.degToRad(CONFIG.camera.fov / 2));
+    const needed = CONFIG.camera.minHalfWidth / (halfTan * aspect);
+    if (needed <= baseZ) return { x: baseX, z: baseZ };
+    return { x: baseX, z: needed };
+  }, [size.width, size.height]);
+  // Set every frame (two comparisons) so nothing that re-applies the Canvas
+  // camera props can undo the fit.
+  useFrame(({ camera }) => {
+    if (camera.position.z !== target.z) camera.position.z = target.z;
+    if (camera.position.x !== target.x) camera.position.x = target.x;
+  });
+  return null;
+}
+
 function DevStatsProbe() {
   const { gl } = useThree();
   const set = useDevStats((s) => s.set);
@@ -66,6 +92,7 @@ export function Experience() {
   const [dpr, setDpr] = useState(1.5);
   const [quality, setQuality] = useState(1);
   const setStats = useDevStats((s) => s.set);
+  const setGl = useToyStore((s) => s.setGl);
 
   useEffect(() => {
     setThemeTarget(theme);
@@ -90,6 +117,10 @@ export function Experience() {
       onCreated={({ gl }) => {
         gl.toneMapping = THREE.AgXToneMapping;
         gl.toneMappingExposure = 1.15;
+        // A lost context (GPU reset, driver crash, too many tabs) swaps the toy
+        // for the still render and a reload button.
+        gl.domElement.addEventListener("webglcontextlost", () => setGl("lost"), { once: true });
+        setGl("ok");
       }}
       style={{ touchAction: "none" }}
     >
@@ -105,6 +136,7 @@ export function Experience() {
       />
 
       <ThemeDriver />
+      <CameraFit />
       <DevStatsProbe />
 
       {/* Local procedural studio — no remote HDRIs. */}

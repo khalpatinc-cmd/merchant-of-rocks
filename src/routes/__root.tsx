@@ -1,72 +1,38 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {
-  Outlet,
-  Link,
-  createRootRouteWithContext,
-  useRouter,
-  HeadContent,
-  Scripts,
-} from "@tanstack/react-router";
+import { Outlet, createRootRouteWithContext, HeadContent, Scripts } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { StateButton, StateScreen } from "@/components/StateScreen";
+import { SITE } from "@/lib/site";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
+    <StateScreen
+      label="404 · Not found"
+      title="This page doesn't exist."
+      body="Merchant of Rocks is one page. The pendant is on the start page."
+    >
+      <StateButton href="/">Open the pendant</StateButton>
+    </StateScreen>
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
-  console.error(error);
-  const router = useRouter();
+function ErrorComponent({ error }: { error: Error; reset: () => void }) {
   useEffect(() => {
+    // Logged for whoever opens the console; never shown on screen.
+    console.error(error);
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Try again
-          </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
-          </a>
-        </div>
-      </div>
-    </div>
+    <StateScreen
+      label="Error"
+      title="The page didn't finish loading."
+      body="Part of it failed to load. Reload to try again."
+    >
+      {/* A full reload, because a failed download stays failed until the page reloads. */}
+      <StateButton onClick={() => window.location.reload()}>Reload</StateButton>
+    </StateScreen>
   );
 }
 
@@ -75,30 +41,35 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Merchant of Rocks — Dodo Payments" },
-      {
-        name: "description",
-        content:
-          "An interactive diamond-pavé dodo pendant you can drag, fling and re-theme.",
-      },
+      { title: SITE.title },
+      { name: "description", content: SITE.description },
       { name: "author", content: "Shardul Chauhan" },
-      { property: "og:title", content: "Merchant of Rocks — Dodo Payments" },
-      {
-        property: "og:description",
-        content:
-          "An interactive diamond-pavé dodo pendant you can drag, fling and re-theme.",
-      },
+      { name: "theme-color", content: SITE.ground },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "/og.png" },
-      { name: "twitter:image", content: "/og.png" },
+      { property: "og:url", content: `${SITE.url}/` },
+      { property: "og:title", content: SITE.title },
+      { property: "og:description", content: SITE.description },
+      { property: "og:image", content: `${SITE.url}/og.jpg` },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "The pavé-set dodo pendant beside the words Merchant of Rocks and Khalpat Inc.",
+      },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SITE.title },
+      { name: "twitter:description", content: SITE.description },
+      { name: "twitter:image", content: `${SITE.url}/og.jpg` },
     ],
     links: [
+      { rel: "canonical", href: `${SITE.url}/` },
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       // Start the GLB download with the document instead of waiting for hydration.
       {
         rel: "preload",
@@ -106,15 +77,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         as: "fetch",
         crossOrigin: "anonymous",
       },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      // The first screen's faces: Pulses' Hanken Grotesk and the credit's DotMatrix.
       {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
+        rel: "preload",
+        href: "/fonts/hanken-grotesk-latin-var.woff2",
+        as: "font",
+        type: "font/woff2",
         crossOrigin: "anonymous",
       },
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap",
+        rel: "preload",
+        href: "/fonts/khalpat-dotmatrix.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
       },
     ],
   }),

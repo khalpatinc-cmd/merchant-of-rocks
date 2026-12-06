@@ -66,10 +66,7 @@ export function Pendant({ quality }: { quality: number }) {
     [],
   );
 
-  const debugMaterial = useMemo(
-    () => new THREE.MeshBasicMaterial({ vertexColors: true }),
-    [],
-  );
+  const debugMaterial = useMemo(() => new THREE.MeshBasicMaterial({ vertexColors: true }), []);
 
   useEffect(
     () => () => {
@@ -114,9 +111,16 @@ export function Pendant({ quality }: { quality: number }) {
     return picker.hit;
   };
 
+  // Cursor over the bird, for a mouse: grab on hover, grabbing while held.
+  const hovering = useRef(false);
+  const setCursor = (c: "" | "grab" | "grabbing") => {
+    gl.domElement.style.cursor = c;
+  };
+
   const beginDrag = (clientX: number, clientY: number, pointerId: number) => {
     const d = drag.current;
     d.active = true;
+    setCursor("grabbing");
     d.pointerId = pointerId;
     const tail = rope.tail;
     d.follow.set(tail[0], tail[1], tail[2]);
@@ -132,6 +136,7 @@ export function Pendant({ quality }: { quality: number }) {
     const d = drag.current;
     if (!d.active) return;
     d.active = false;
+    setCursor(hovering.current ? "grab" : "");
     const now = performance.now();
     const window = CONFIG.interaction.velocityWindow * 1000;
     const recent = d.history.filter((h) => now - h.t <= window);
@@ -151,7 +156,10 @@ export function Pendant({ quality }: { quality: number }) {
       vy = (vy / speed) * max;
     }
     rope.release(vx, vy, 0);
-    spin.current.vel += -vx * CONFIG.interaction.twistFromFling;
+    // Reduced motion: the fling still swings the chain, but the bird doesn't spin.
+    if (!useToyStore.getState().reducedMotion) {
+      spin.current.vel += -vx * CONFIG.interaction.twistFromFling;
+    }
     if (!useToyStore.getState().muted) clink.play(Math.min(1, 0.4 + speed / 6));
   };
 
@@ -178,7 +186,9 @@ export function Pendant({ quality }: { quality: number }) {
         CONFIG.interaction.tossImpulse * 0.55,
         0,
       );
-      spin.current.vel += -dir * CONFIG.interaction.twistFromFling * 1.4;
+      if (!useToyStore.getState().reducedMotion) {
+        spin.current.vel += -dir * CONFIG.interaction.twistFromFling * 1.4;
+      }
       if (!useToyStore.getState().muted) clink.play(0.8);
     };
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -202,10 +212,17 @@ export function Pendant({ quality }: { quality: number }) {
     drag.current.history = [];
     rope.startRecenter();
     const s = spin.current;
-    // Kick the torsion the short way round so the spin overshoots once, then settles.
-    const offset = s.yaw - CONFIG.model.defaultYaw;
-    s.vel = -Math.sign(offset || 1) * Math.min(3.2, 1.2 + Math.abs(offset) * 1.6);
-    resetBoost.current = 1;
+    if (useToyStore.getState().reducedMotion) {
+      // Reduced motion: face front at once instead of spinning back.
+      s.yaw = CONFIG.model.defaultYaw;
+      s.vel = 0;
+      resetBoost.current = 0;
+    } else {
+      // Kick the torsion the short way round so the spin overshoots once, then settles.
+      const offset = s.yaw - CONFIG.model.defaultYaw;
+      s.vel = -Math.sign(offset || 1) * Math.min(3.2, 1.2 + Math.abs(offset) * 1.6);
+      resetBoost.current = 1;
+    }
     clink.unlock();
     if (!useToyStore.getState().muted) clink.play(0.75);
   }, [resetToken, rope]);
@@ -218,7 +235,8 @@ export function Pendant({ quality }: { quality: number }) {
 
   useFrame((_, delta) => {
     const d = drag.current;
-    rope.wind = d.active ? 0 : CONFIG.rope.windAmplitude;
+    // Reduced motion: no idle sway. The pendant only moves when it is moved.
+    rope.wind = d.active || useToyStore.getState().reducedMotion ? 0 : CONFIG.rope.windAmplitude;
     if (d.active) {
       d.follow.lerp(d.target, CONFIG.interaction.followLerp);
       rope.moveGrab(d.follow.x, d.follow.y, 0);
@@ -304,6 +322,14 @@ export function Pendant({ quality }: { quality: number }) {
             {/* Invisible grab volume — generous, so flings are easy to start. */}
             <mesh
               position={[0, -0.5, 0]}
+              onPointerOver={() => {
+                hovering.current = true;
+                if (!drag.current.active) setCursor("grab");
+              }}
+              onPointerOut={() => {
+                hovering.current = false;
+                if (!drag.current.active) setCursor("");
+              }}
               onPointerDown={(e) => {
                 e.stopPropagation();
                 (e.target as Element | null)?.releasePointerCapture?.(e.pointerId);

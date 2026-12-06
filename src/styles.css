@@ -5,6 +5,70 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
+ * Self-hosted faces. Hanken Grotesk leads Pulses and Bumblebee, Inter leads
+ * Bubblegum, Terminal uses the system monospace. One variable file each,
+ * latin subset, weights 400 to 600 (the only weights the UI sets).
+ * Khalpat DotMatrix is used for the studio credit only.
+ */
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/hanken-grotesk-latin-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/inter-latin-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Khalpat DotMatrix";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("/fonts/khalpat-dotmatrix.woff2") format("woff2");
+}
+
+/*
+ * The ground is painted from the first byte, before any script runs, so the
+ * first frame is the Pulses studio and never a white page.
+ */
+html,
+body {
+  background: #08090a;
+  color: #f3f6ee;
+  color-scheme: dark;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-dotmatrix {
+  font-family: "Khalpat DotMatrix", ui-monospace, monospace;
+  font-weight: 400;
+  font-synthesis: none;
+  letter-spacing: 0;
+}
+
+/*
+ * Hit areas: the drawing stays its size, the touch target grows to 44 px.
+ * The element must be positioned (relative or absolute) for this to work.
+ */
+.hit-44::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+/*
  * Design system definition.
  *
  * The @theme inline block maps CSS custom properties to Tailwind utility
@@ -140,5 +204,40 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+}
+
+/*
+ * Keyboard focus: a 2 px ring in the current collection's accent, 3 px clear
+ * of the control. --mor-accent is set by the UI layer per collection.
+ */
+.focus-ring:focus {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--mor-accent, currentColor);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .credit-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/*
+ * The chosen collection in the rail. Phone: its chip, outlined in its accent
+ * on a faint wash of it. From 768 px: filled with its accent, dark label.
+ */
+.collection[data-on] {
+  background: color-mix(in srgb, var(--c) 18%, transparent);
+  box-shadow: inset 0 0 0 1px var(--c);
+}
+@media (min-width: 768px) {
+  .collection[data-on] {
+    background: var(--c);
+    box-shadow: none;
+    color: #0b0b0d !important;
   }
 }

@@ -16,6 +16,13 @@ export const CONFIG = {
   camera: {
     position: [0, -0.1, 2.75] as [number, number, number],
     fov: 34,
+    /**
+     * The narrowest half-width (world units at the rope plane) the view keeps.
+     * On tall, narrow screens the camera pulls back until this much fits, so the
+     * whole bird stays on a phone. Wide screens already show more than this, so
+     * their framing is unchanged.
+     */
+    minHalfWidth: 0.62,
     near: 0.1,
     far: 60,
   },
