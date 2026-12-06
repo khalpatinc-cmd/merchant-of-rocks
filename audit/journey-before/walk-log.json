@@ -1,0 +1,864 @@
+[
+ [
+  "phone.marks_ms",
+  {
+   "s25": 2518,
+   "s5": 5096,
+   "title": 5796,
+   "canvas": 5796,
+   "glb": 6628
+  }
+ ],
+ [
+  "phone.paint",
+  {
+   "first-paint": 1132,
+   "first-contentful-paint": 5792
+  }
+ ],
+ [
+  "phone.text",
+  [
+   {
+    "t": "Merchant of Rocks",
+    "x": 20,
+    "y": 20,
+    "w": 197,
+    "h": 23,
+    "size": "15px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 1
+   },
+   {
+    "t": "Dodo Payments ·",
+    "x": 20,
+    "y": 47,
+    "w": 197,
+    "h": 17,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.55
+   },
+   {
+    "t": "Pulses",
+    "x": 20,
+    "y": 47,
+    "w": 197,
+    "h": 17,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.55
+   },
+   {
+    "t": "1",
+    "x": 138,
+    "y": 792,
+    "w": 7,
+    "h": 14,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(11, 11, 13)",
+    "opacity": 1
+   },
+   {
+    "t": "2",
+    "x": 174,
+    "y": 792,
+    "w": 7,
+    "h": 14,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.62
+   },
+   {
+    "t": "3",
+    "x": 209,
+    "y": 792,
+    "w": 7,
+    "h": 14,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.62
+   },
+   {
+    "t": "4",
+    "x": 244,
+    "y": 792,
+    "w": 7,
+    "h": 14,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.62
+   }
+  ]
+ ],
+ [
+  "phone.scrollWidth",
+  390
+ ],
+ [
+  "phone.requests",
+  [
+   "727ms 2164B  /",
+   "1023ms 5125B  /assets/styles-C6x-za3k.css",
+   "1121ms 1441B  https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&dis",
+   "2679ms 112027B  /assets/index-XSoF93R-.js",
+   "5354ms 361436B  /assets/routes-D8esujF2.js",
+   "6288ms 35443B  https://fonts.gstatic.com/s/hankengrotesk/v12/ieVn2YZDLWuGJpnzaiwFXS9tYtpd59CxCis4.woff2",
+   "6628ms 576846B  /models/dodo.glb",
+   "6853ms 0B  blob:/d6041d6f-8bc4-4260-8170-a6ec1912f3ee"
+  ]
+ ],
+ [
+  "phone.totalBytes",
+  1094482
+ ],
+ [
+  "phone.targets",
+  [
+   "Reset the pendant to the centre 40x40",
+   "Mute sound 40x40",
+   "Pulses1 31x33",
+   "Terminal2 31x33",
+   "Bumblebee3 31x33",
+   "Bubblegum4 31x33"
+  ]
+ ],
+ [
+  "phone.dragMs",
+  6527
+ ],
+ [
+  "phone.textAfterDrag",
+  [
+   {
+    "t": "Merchant of Rocks",
+    "x": 20,
+    "y": 20,
+    "w": 197,
+    "h": 23,
+    "size": "15px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 1
+   },
+   {
+    "t": "Dodo Payments ·",
+    "x": 20,
+    "y": 47,
+    "w": 197,
+    "h": 17,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.55
+   },
+   {
+    "t": "Pulses",
+    "x": 20,
+    "y": 47,
+    "w": 197,
+    "h": 17,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.55
+   },
+   {
+    "t": "1",
+    "x": 138,
+    "y": 792,
+    "w": 7,
+    "h": 14,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(11, 11, 13)",
+    "opacity": 1
+   },
+   {
+    "t": "2",
+    "x": 174,
+    "y": 792,
+    "w": 7,
+    "h": 14,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.62
+   },
+   {
+    "t": "3",
+    "x": 209,
+    "y": 792,
+    "w": 7,
+    "h": 14,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.62
+   },
+   {
+    "t": "4",
+    "x": 244,
+    "y": 792,
+    "w": 7,
+    "h": 14,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.62
+   }
+  ]
+ ],
+ [
+  "phone.longtasks",
+  [
+   [
+    5526,
+    184
+   ],
+   [
+    5829,
+    116
+   ],
+   [
+    5981,
+    166
+   ],
+   [
+    6164,
+    109
+   ],
+   [
+    6276,
+    326
+   ],
+   [
+    6987,
+    609
+   ],
+   [
+    7832,
+    1226
+   ],
+   [
+    9087,
+    162
+   ],
+   [
+    9258,
+    146
+   ],
+   [
+    9408,
+    155
+   ],
+   [
+    9566,
+    147
+   ],
+   [
+    9715,
+    192
+   ],
+   [
+    9935,
+    179
+   ],
+   [
+    10118,
+    123
+   ],
+   [
+    10244,
+    133
+   ],
+   [
+    10379,
+    157
+   ],
+   [
+    10538,
+    142
+   ],
+   [
+    10684,
+    135
+   ],
+   [
+    10821,
+    133
+   ],
+   [
+    10958,
+    155
+   ],
+   [
+    11116,
+    115
+   ],
+   [
+    11235,
+    129
+   ],
+   [
+    11368,
+    133
+   ],
+   [
+    11504,
+    120
+   ],
+   [
+    11626,
+    106
+   ],
+   [
+    11736,
+    108
+   ],
+   [
+    11847,
+    118
+   ],
+   [
+    11969,
+    110
+   ],
+   [
+    12083,
+    109
+   ],
+   [
+    12195,
+    112
+   ],
+   [
+    12310,
+    114
+   ],
+   [
+    12470,
+    117
+   ],
+   [
+    12601,
+    792
+   ],
+   [
+    13396,
+    110
+   ],
+   [
+    13511,
+    103
+   ],
+   [
+    13617,
+    108
+   ],
+   [
+    13726,
+    126
+   ],
+   [
+    13854,
+    109
+   ],
+   [
+    13964,
+    114
+   ],
+   [
+    14080,
+    107
+   ],
+   [
+    14188,
+    113
+   ],
+   [
+    14306,
+    116
+   ],
+   [
+    14425,
+    131
+   ],
+   [
+    14566,
+    135
+   ],
+   [
+    14704,
+    131
+   ],
+   [
+    14837,
+    128
+   ],
+   [
+    14966,
+    116
+   ],
+   [
+    15085,
+    134
+   ],
+   [
+    15220,
+    133
+   ],
+   [
+    15354,
+    125
+   ],
+   [
+    15481,
+    123
+   ],
+   [
+    15607,
+    116
+   ],
+   [
+    15724,
+    122
+   ],
+   [
+    15849,
+    113
+   ],
+   [
+    15964,
+    123
+   ],
+   [
+    16087,
+    111
+   ],
+   [
+    16200,
+    112
+   ],
+   [
+    16317,
+    105
+   ],
+   [
+    16425,
+    107
+   ],
+   [
+    16536,
+    140
+   ],
+   [
+    16679,
+    128
+   ],
+   [
+    16807,
+    118
+   ],
+   [
+    16929,
+    136
+   ],
+   [
+    17068,
+    108
+   ],
+   [
+    17177,
+    105
+   ],
+   [
+    17286,
+    131
+   ],
+   [
+    17419,
+    107
+   ],
+   [
+    17528,
+    110
+   ],
+   [
+    17664,
+    103
+   ],
+   [
+    17770,
+    107
+   ],
+   [
+    17885,
+    727
+   ],
+   [
+    18713,
+    107
+   ],
+   [
+    18926,
+    137
+   ],
+   [
+    19065,
+    118
+   ],
+   [
+    19186,
+    103
+   ],
+   [
+    19491,
+    115
+   ],
+   [
+    20463,
+    133
+   ],
+   [
+    20597,
+    112
+   ],
+   [
+    20710,
+    134
+   ],
+   [
+    21233,
+    104
+   ],
+   [
+    21728,
+    126
+   ],
+   [
+    21855,
+    128
+   ],
+   [
+    21983,
+    131
+   ],
+   [
+    22116,
+    123
+   ],
+   [
+    22239,
+    132
+   ],
+   [
+    22374,
+    127
+   ],
+   [
+    22516,
+    127
+   ]
+  ]
+ ],
+ [
+  "phone.longestTask",
+  1226
+ ],
+ [
+  "phone.errors",
+  [
+   "warning: THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.",
+   "warning: [.WebGL-0x116c00387800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x116c00387800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x116c00387800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+   "warning: [.WebGL-0x116c00387800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ]
+ ],
+ [
+  "desktop.text",
+  [
+   {
+    "t": "Merchant of Rocks",
+    "x": 32,
+    "y": 28,
+    "w": 224,
+    "h": 26,
+    "size": "17px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 1
+   },
+   {
+    "t": "Dodo Payments ·",
+    "x": 32,
+    "y": 58,
+    "w": 224,
+    "h": 17,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.55
+   },
+   {
+    "t": "Pulses",
+    "x": 32,
+    "y": 58,
+    "w": 224,
+    "h": 17,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.55
+   },
+   {
+    "t": "Pulses",
+    "x": 538,
+    "y": 840,
+    "w": 46,
+    "h": 14,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(11, 11, 13)",
+    "opacity": 1
+   },
+   {
+    "t": "Terminal",
+    "x": 619,
+    "y": 840,
+    "w": 62,
+    "h": 14,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.62
+   },
+   {
+    "t": "Bumblebee",
+    "x": 718,
+    "y": 840,
+    "w": 73,
+    "h": 14,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.62
+   },
+   {
+    "t": "Bubblegum",
+    "x": 827,
+    "y": 840,
+    "w": 75,
+    "h": 14,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.62
+   },
+   {
+    "t": "Drag & fling the bird · Space to toss · 1–4 themes",
+    "x": 20,
+    "y": 860,
+    "w": 358,
+    "h": 17,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.7
+   },
+   {
+    "t": "2,156",
+    "x": 1303,
+    "y": 860,
+    "w": 117,
+    "h": 17,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.55
+   },
+   {
+    "t": "stones set",
+    "x": 1303,
+    "y": 860,
+    "w": 117,
+    "h": 17,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.55
+   }
+  ]
+ ],
+ [
+  "desktop.tabOrder",
+  [
+   "BUTTON \"Reset the pendant to the centre\" outline=none/1px shadow=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0",
+   "BUTTON \"Mute sound\" outline=none/1px shadow=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0",
+   "BUTTON \"Pulses1\" outline=none/1px shadow=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0",
+   "body",
+   "BUTTON \"Reset the pendant to the centre\" outline=none/1px shadow=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0",
+   "BUTTON \"Mute sound\" outline=none/1px shadow=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0"
+  ]
+ ],
+ [
+  "desktop.errors",
+  []
+ ],
+ [
+  "404.status",
+  404
+ ],
+ [
+  "404.text",
+  [
+   {
+    "t": "404",
+    "x": 16,
+    "y": 310,
+    "w": 358,
+    "h": 72,
+    "size": "72px",
+    "font": "-apple-system, BlinkMacSystemFont, \"Sego",
+    "color": "oklch(0.129 0.042 264.695)",
+    "opacity": 1
+   },
+   {
+    "t": "Page not found",
+    "x": 16,
+    "y": 398,
+    "w": 358,
+    "h": 28,
+    "size": "20px",
+    "font": "-apple-system, BlinkMacSystemFont, \"Sego",
+    "color": "oklch(0.129 0.042 264.695)",
+    "opacity": 1
+   },
+   {
+    "t": "The page you're looking for doesn't exist or has been moved.",
+    "x": 16,
+    "y": 434,
+    "w": 358,
+    "h": 40,
+    "size": "14px",
+    "font": "-apple-system, BlinkMacSystemFont, \"Sego",
+    "color": "oklch(0.554 0.046 257.417)",
+    "opacity": 1
+   },
+   {
+    "t": "Go home",
+    "x": 149,
+    "y": 498,
+    "w": 92,
+    "h": 36,
+    "size": "14px",
+    "font": "-apple-system, BlinkMacSystemFont, \"Sego",
+    "color": "oklch(0.984 0.003 247.858)",
+    "opacity": 1
+   }
+  ]
+ ],
+ [
+  "reducedMotion.identical",
+  false
+ ],
+ [
+  "nowebgl.text",
+  [
+   {
+    "t": "Merchant of Rocks",
+    "x": 20,
+    "y": 20,
+    "w": 197,
+    "h": 23,
+    "size": "15px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 1
+   },
+   {
+    "t": "Dodo Payments ·",
+    "x": 20,
+    "y": 47,
+    "w": 197,
+    "h": 17,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.55
+   },
+   {
+    "t": "Pulses",
+    "x": 20,
+    "y": 47,
+    "w": 197,
+    "h": 17,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.55
+   },
+   {
+    "t": "1",
+    "x": 138,
+    "y": 792,
+    "w": 7,
+    "h": 14,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(11, 11, 13)",
+    "opacity": 1
+   },
+   {
+    "t": "2",
+    "x": 174,
+    "y": 792,
+    "w": 7,
+    "h": 14,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.62
+   },
+   {
+    "t": "3",
+    "x": 209,
+    "y": 792,
+    "w": 7,
+    "h": 14,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.62
+   },
+   {
+    "t": "4",
+    "x": 244,
+    "y": 792,
+    "w": 7,
+    "h": 14,
+    "size": "11px",
+    "font": "\"Hanken Grotesk\", Inter, sans-serif",
+    "color": "rgb(243, 246, 238)",
+    "opacity": 0.62
+   }
+  ]
+ ],
+ [
+  "nowebgl.errors",
+  [
+   "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch",
+   "THREE.WebGLRenderer: A WebGL context could not be created. Reason:  disabled by enterprise policy or commandline switch",
+   "THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context.",
+   "pageerror: THREE.WebGLRenderer: Error creating WebGL context."
+  ]
+ ]
+]
