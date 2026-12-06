@@ -1,4 +1,4 @@
-// Acceptance tests for the studio pass. usage: node acceptance.js <baseUrl> <outDir>
+// Acceptance tests for the studio pass. usage: node acceptance.cjs <baseUrl> <outDir>
 // Phone profile: Playwright Chromium, iPhone 15 descriptor at 390x844, DPR 2,
 // CPU 4x slower, slow 4G (150 ms RTT, 1.6 Mbps down, 750 kbps up).
 // WebGL here is SwiftShader (software), so frame times say nothing about a phone GPU.
